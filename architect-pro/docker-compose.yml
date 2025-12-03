@@ -1,0 +1,28 @@
+version: '3.8'
+
+services:
+  backend:
+    build: ./backend
+    container_name: architect_backend
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=sqlite:///./architect_pro.db
+    volumes:
+      - ./backend/app:/app/app
+      - ./backend_data:/app/data
+
+  frontend:
+    build: 
+      context: ./frontend
+    container_name: architect_frontend
+    ports:
+      - "3000:80"
+    environment:
+      - REACT_APP_API_URL=http://localhost:8000
+      - REACT_APP_WS_URL=ws://localhost:8000/ws/metrics
+    depends_on:
+      - backend
+
+volumes:
+  backend_data:
