@@ -1,1 +1,12 @@
 nohup: ignoring input
+Traceback (most recent call last):
+  File "/data/data/com.termux/files/home/ARCHITECT_Pro-Enterprise/frontend/serve.py", line 121, in <module>
+    httpd = HTTPServer(('0.0.0.0', 3000), MyHandler)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/data/com.termux/files/usr/lib/python3.12/socketserver.py", line 457, in __init__
+    self.server_bind()
+  File "/data/data/com.termux/files/usr/lib/python3.12/http/server.py", line 136, in server_bind
+    socketserver.TCPServer.server_bind(self)
+  File "/data/data/com.termux/files/usr/lib/python3.12/socketserver.py", line 478, in server_bind
+    self.socket.bind(self.server_address)
+OSError: [Errno 98] Address already in use
